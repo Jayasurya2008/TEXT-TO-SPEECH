@@ -1,0 +1,541 @@
+
+/* =========================================
+   TEXT TO SPEECH - PURPLE & LAVENDER THEME
+========================================= */
+
+/* GLOBAL */
+* {
+  box-sizing: border-box;
+}
+
+.app-container {
+  min-height: 100vh;
+  padding: 40px 20px;
+
+  background: linear-gradient(
+    135deg,
+    #faf7ff 0%,
+    #f1eaff 50%,
+    #ffffff 100%
+  );
+
+  font-family: 'Segoe UI', Arial, sans-serif;
+  color: #1e1b4b;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+header {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+header h1 {
+  font-size: 36px;
+  font-weight: 700;
+  margin-bottom: 10px;
+
+  background: linear-gradient(
+    135deg,
+    #6d28d9,
+    #a855f7
+  );
+
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+header p {
+  color: #766b91;
+  font-size: 16px;
+}
+
+/* =========================================
+   MAIN CONTAINER
+========================================= */
+
+.tts-container {
+  max-width: 750px;
+  margin: auto;
+  padding: 35px;
+
+  background: #ffffff;
+
+  border: 1px solid #e9ddff;
+  border-radius: 20px;
+
+  box-shadow:
+    0 8px 30px rgba(124, 58, 237, 0.10),
+    0 2px 8px rgba(124, 58, 237, 0.04);
+
+  transition: all 0.3s ease;
+}
+
+.tts-container:hover {
+  box-shadow:
+    0 12px 35px rgba(124, 58, 237, 0.16),
+    0 4px 12px rgba(124, 58, 237, 0.06);
+}
+
+/* =========================================
+   TEXT INPUT SECTION
+========================================= */
+
+.input-section h2 {
+  font-size: 21px;
+  font-weight: 700;
+  margin-bottom: 15px;
+  color: #2e1065;
+}
+
+textarea {
+  width: 100%;
+  height: 200px;
+  padding: 16px;
+
+  border: 1.5px solid #ddd0f7;
+  border-radius: 12px;
+
+  background-color: #fdfcff;
+  color: #1e1b4b;
+
+  font-size: 16px;
+  line-height: 1.6;
+
+  resize: vertical;
+  outline: none;
+
+  font-family: inherit;
+
+  transition: all 0.25s ease;
+}
+
+textarea::placeholder {
+  color: #a69bbd;
+}
+
+textarea:focus {
+  border-color: #8b5cf6;
+
+  box-shadow:
+    0 0 0 3px rgba(139, 92, 246, 0.13);
+
+  background: #ffffff;
+}
+
+/* =========================================
+   WORD & CHARACTER COUNTER
+========================================= */
+
+.text-info {
+  display: flex;
+  justify-content: space-between;
+
+  margin-top: 10px;
+
+  color: #766b91;
+  font-size: 13px;
+}
+
+.character-count {
+  text-align: right;
+  margin-top: 8px;
+
+  color: #766b91;
+  font-size: 13px;
+}
+
+/* =========================================
+   CLEAR TEXT BUTTON
+========================================= */
+
+.clear-button {
+  margin-top: 12px;
+  padding: 9px 16px;
+
+  border: 1px solid #ddd0f7;
+  border-radius: 8px;
+
+  background: #faf7ff;
+  color: #6d28d9;
+
+  font-size: 14px;
+  font-weight: 500;
+
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.clear-button:hover:not(:disabled) {
+  background: #ede5ff;
+  border-color: #a78bfa;
+  transform: translateY(-1px);
+}
+
+.clear-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   LANGUAGE & VOICE SETTINGS
+========================================= */
+
+.settings-section {
+  display: flex;
+  gap: 25px;
+  margin-top: 30px;
+}
+
+.settings-section div {
+  flex: 1;
+  min-width: 0;
+}
+
+label {
+  display: block;
+  margin-bottom: 10px;
+
+  font-weight: 600;
+  font-size: 14px;
+
+  color: #3b2467;
+}
+
+select {
+  width: 100%;
+  padding: 13px 15px;
+
+  border: 1px solid #ddd0f7;
+  border-radius: 9px;
+
+  background-color: #ffffff;
+  color: #35245c;
+
+  font-size: 14px;
+
+  cursor: pointer;
+  outline: none;
+
+  transition: all 0.25s ease;
+}
+
+select:hover {
+  border-color: #a78bfa;
+}
+
+select:focus {
+  border-color: #8b5cf6;
+
+  box-shadow:
+    0 0 0 3px rgba(139, 92, 246, 0.12);
+}
+
+/* =========================================
+   GENERATE SPEECH BUTTON
+========================================= */
+
+.generate-button {
+  width: 100%;
+  margin-top: 30px;
+  padding: 16px;
+
+  border: none;
+  border-radius: 11px;
+
+  background: linear-gradient(
+    135deg,
+    #9333ea,
+    #7c3aed,
+    #6d28d9
+  );
+
+  color: #ffffff;
+
+  font-size: 17px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 5px 15px rgba(124, 58, 237, 0.22);
+
+  transition: all 0.25s ease;
+}
+
+.generate-button:hover:not(:disabled) {
+  background: linear-gradient(
+    135deg,
+    #7e22ce,
+    #6d28d9
+  );
+
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 8px 20px rgba(124, 58, 237, 0.30);
+}
+
+.generate-button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.generate-button:disabled {
+  background: #c4b5d8;
+  box-shadow: none;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+/* =========================================
+   SPEECH SPEED
+========================================= */
+
+.speed-section {
+  margin-top: 20px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.speed-section label {
+  font-size: 15px;
+  font-weight: 600;
+  color: #4c3575;
+}
+
+.speed-section input[type="range"] {
+  width: 100%;
+
+  cursor: pointer;
+
+  accent-color: #9333ea;
+}
+
+/* =========================================
+   SPEECH STATUS
+========================================= */
+
+.speech-status {
+  margin-top: 20px;
+  padding: 14px;
+
+  text-align: center;
+
+  background: linear-gradient(
+    135deg,
+    #f5f0ff,
+    #ede5ff
+  );
+
+  border: 1px solid #d8c4ff;
+  border-radius: 10px;
+
+  color: #6d28d9;
+  font-size: 15px;
+
+  transition: all 0.3s ease;
+}
+
+.speech-status strong {
+  font-weight: 700;
+  color: #581c87;
+}
+
+/* =========================================
+   SPEECH CONTROLS
+========================================= */
+
+.speech-controls {
+  display: flex;
+  justify-content: center;
+
+  gap: 12px;
+  margin-top: 20px;
+
+  flex-wrap: wrap;
+}
+
+.speech-controls button {
+  padding: 12px 22px;
+
+  border: 1px solid #d8c4ff;
+  border-radius: 9px;
+
+  background: linear-gradient(
+    135deg,
+    #f3eaff,
+    #e9ddff
+  );
+
+  color: #6d28d9;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: all 0.25s ease;
+}
+
+.speech-controls button:hover:not(:disabled) {
+  background: linear-gradient(
+    135deg,
+    #e9d5ff,
+    #d8b4fe
+  );
+
+  border-color: #a78bfa;
+
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 4px 12px rgba(124, 58, 237, 0.15);
+}
+
+.speech-controls button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.speech-controls button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   BACKEND RESPONSE
+========================================= */
+
+.response-box {
+  margin-top: 25px;
+  padding: 20px;
+
+  background: #faf7ff;
+
+  border: 1px solid #e2d2ff;
+  border-radius: 12px;
+}
+
+.response-box h3 {
+  color: #7c3aed;
+  margin-bottom: 12px;
+}
+
+.response-box p {
+  margin: 8px 0;
+  color: #4c3575;
+  font-size: 14px;
+}
+
+/* =========================================
+   ERROR MESSAGE
+========================================= */
+
+.error-message {
+  margin-top: 20px;
+  padding: 12px;
+
+  background: #fff1f2;
+  color: #be123c;
+
+  border: 1px solid #fecdd3;
+  border-radius: 9px;
+
+  font-size: 14px;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+footer {
+  text-align: center;
+  margin-top: 35px;
+
+  color: #88799f;
+  font-size: 14px;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 600px) {
+
+  .app-container {
+    padding: 25px 12px;
+  }
+
+  .settings-section {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .tts-container {
+    padding: 20px 16px;
+    border-radius: 15px;
+  }
+
+  header h1 {
+    font-size: 28px;
+  }
+
+  header p {
+    font-size: 14px;
+  }
+
+  .text-info {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .speech-controls {
+    gap: 10px;
+  }
+
+  .speech-controls button {
+    flex: 1 1 40%;
+  }
+
+  .generate-button {
+    font-size: 16px;
+  }
+}
+
+/* =========================================
+   TABLET RESPONSIVENESS
+========================================= */
+
+@media (min-width: 601px) and (max-width: 900px) {
+
+  .tts-container {
+    max-width: 700px;
+    padding: 30px;
+  }
+
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+button:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+input:focus-visible {
+  outline: 2px solid #9333ea;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

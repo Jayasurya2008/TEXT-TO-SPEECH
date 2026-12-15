@@ -1,0 +1,201 @@
+
+/* ========================================
+   TEXT TO SPEECH - PURPLE & LAVENDER THEME
+======================================== */
+
+:root {
+  font-family: 'Segoe UI', Arial, sans-serif;
+
+  /* Primary Colors */
+  --primary: #7c3aed;
+  --primary-dark: #6d28d9;
+  --primary-light: #a855f7;
+
+  /* Background Colors */
+  --background: #f8f5ff;
+  --background-secondary: #f1eaff;
+  --card: #ffffff;
+  --lavender: #ede5ff;
+
+  /* Text Colors */
+  --text: #1e1b4b;
+  --text-secondary: #6b6480;
+  --text-light: #ffffff;
+
+  /* Border and Effects */
+  --border: #e5d8ff;
+  --shadow: 0 8px 25px rgba(124, 58, 237, 0.10);
+  --shadow-hover: 0 12px 30px rgba(124, 58, 237, 0.18);
+
+  /* Status Colors */
+  --success: #16a34a;
+  --error: #dc2626;
+  --warning: #d97706;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  color-scheme: light;
+  color: var(--text);
+  background: var(--background);
+}
+
+/* ========================================
+   GLOBAL RESET
+======================================== */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  min-width: 320px;
+  min-height: 100vh;
+
+  background: linear-gradient(
+    135deg,
+    #faf7ff 0%,
+    #f3ebff 50%,
+    #ffffff 100%
+  );
+
+  color: var(--text);
+  line-height: 1.6;
+}
+
+/* ========================================
+   ROOT CONTAINER
+======================================== */
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+  margin: 0 auto;
+}
+
+/* ========================================
+   TEXT ELEMENTS
+======================================== */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--text);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+p {
+  color: var(--text-secondary);
+}
+
+/* ========================================
+   FORM ELEMENTS
+======================================== */
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+input,
+textarea,
+select {
+  color: var(--text);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #a69bbd;
+}
+
+/* ========================================
+   BUTTON DEFAULTS
+======================================== */
+
+button {
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+/* ========================================
+   SCROLLBAR
+======================================== */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f3ebff;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c4a5f5;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
+
+/* ========================================
+   TEXT SELECTION
+======================================== */
+
+::selection {
+  background: #d8b4fe;
+  color: #3b0764;
+}
+
+/* ========================================
+   FOCUS ACCESSIBILITY
+======================================== */
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--primary-light);
+  outline-offset: 3px;
+}
+
+/* ========================================
+   RESPONSIVE SETTINGS
+======================================== */
+
+@media (max-width: 768px) {
+  body {
+    min-width: 320px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
