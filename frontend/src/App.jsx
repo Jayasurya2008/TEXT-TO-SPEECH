@@ -135,7 +135,7 @@ message.onresume = () => {
 
     try {
       const result = await fetch(
-        'http://localhost:8080/api/tts',
+           'https://text-to-speech-backend-0p4n.onrender.com/api/tts',
         {
           method: 'POST',
           headers: {
