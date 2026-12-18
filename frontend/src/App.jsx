@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from 'react';
 import './App.css';
 
@@ -56,7 +55,6 @@ function App() {
     language
   );
 
-  // Load available browser voices
   useEffect(() => {
     if (!('speechSynthesis' in window)) {
       setError('Speech synthesis is not supported in this browser.');
@@ -82,7 +80,6 @@ function App() {
     };
   }, []);
 
-  // Automatic language detection
   useEffect(() => {
     if (!text.trim()) {
       setDetectedLanguage('');
@@ -108,7 +105,6 @@ function App() {
     return () => clearTimeout(timer);
   }, [text]);
 
-  // Automatically select voice
   useEffect(() => {
     if (languageVoices.length > 0) {
       const currentVoiceExists = languageVoices.some(
@@ -123,7 +119,6 @@ function App() {
     }
   }, [language, availableVoices, selectedVoice]);
 
-  // Clear text
   const handleClear = () => {
     setText('');
     setResponse(null);
@@ -134,7 +129,6 @@ function App() {
     setSpeechStatus('Stopped');
   };
 
-  // Generate speech
   const speakText = () => {
     if (!text.trim()) {
       setError('Please enter some text first!');
@@ -189,7 +183,6 @@ function App() {
     setError('');
   };
 
-  // Backend request
   const handleGenerate = async () => {
     if (!text.trim()) {
       setError('Please enter some text first!');
@@ -235,19 +228,16 @@ function App() {
     }
   };
 
-  // Pause
   const pauseSpeech = () => {
     window.speechSynthesis.pause();
     setSpeechStatus('Paused');
   };
 
-  // Resume
   const resumeSpeech = () => {
     window.speechSynthesis.resume();
     setSpeechStatus('Playing');
   };
 
-  // Stop
   const stopSpeech = () => {
     window.speechSynthesis.cancel();
     setSpeechStatus('Stopped');
@@ -264,7 +254,6 @@ function App() {
       <main className="tts-container">
 
         <section className="input-section">
-
           <h2>Enter Your Text</h2>
 
           <textarea
@@ -296,7 +285,6 @@ function App() {
           >
             Clear Text
           </button>
-
         </section>
 
         <section className="settings-section">
@@ -354,12 +342,11 @@ function App() {
 
         </section>
 
-        <p>
+        <p className="available-voices">
           Available voices: {availableVoices.length}
         </p>
 
         <div className="speed-section">
-
           <label htmlFor="speed">
             Speaking Speed: {rate.toFixed(1)}x
           </label>
@@ -373,7 +360,6 @@ function App() {
             value={rate}
             onChange={(e) => setRate(Number(e.target.value))}
           />
-
         </div>
 
         <button
@@ -389,7 +375,6 @@ function App() {
         </div>
 
         <div className="speech-controls">
-
           <button onClick={pauseSpeech}>
             ⏸ Pause
           </button>
@@ -401,7 +386,6 @@ function App() {
           <button onClick={stopSpeech}>
             ⏹ Stop
           </button>
-
         </div>
 
         {error && (
@@ -412,7 +396,6 @@ function App() {
 
         {response && (
           <div className="response-box">
-
             <h3>Backend Response</h3>
 
             <p>{response.message}</p>
@@ -428,14 +411,36 @@ function App() {
             <p>
               <strong>Voice:</strong> {response.voice}
             </p>
-
           </div>
         )}
 
       </main>
 
+
+
+      {/* CONTACT SECTION */}
+      <section className="contact-section">
+        <h2>Have Any Questions?</h2>
+
+        <p>
+          For queries, feedback or suggestions, feel free to contact me.
+        </p>
+
+        <a
+          href="mailto:jayasurya5737@gmail.com?subject=Text%20to%20Speech%20Enquiry"
+          className="contact-button"
+        >
+          ✉ Contact Me
+        </a>
+
+        <p className="contact-email">
+          Email: jayasurya5737@gmail.com
+        </p>
+      </section>
+
       <footer>
         <p>Text-to-Speech Application | Java + React</p>
+        <p>© {new Date().getFullYear()} All Rights Reserved.</p>
       </footer>
 
     </div>
