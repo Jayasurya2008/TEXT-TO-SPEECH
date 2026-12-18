@@ -1,192 +1,216 @@
-import { useState, useEffect } from 'react'
-import './App.css'
+import { useState, useEffect } from 'react';
+import './App.css';
+
+const API_BASE_URL = 'https://text-to-speech-backend-0p4n.onrender.com';
+
+// Match language codes such as hi, hi-IN and hi_IN.
+const getVoicesForLanguage = (voices, language) => {
+  const languageCode = language.toLowerCase().split('-')[0];
+
+  return voices.filter((voice) => {
+    const voiceLanguage = voice.lang.toLowerCase().replace('_', '-');
+    return voiceLanguage.startsWith(languageCode);
+  });
+};
 
 function App() {
-
   // Text and settings
-  const [text, setText] = useState('')
-  const [language, setLanguage] = useState('en-US')
-  const [selectedVoice, setSelectedVoice] = useState('')
-  const [rate, setRate] = useState(1)
-  const [speechStatus, setSpeechStatus] = useState('Stopped')
+  const [text, setText] = useState('');
+  const [language, setLanguage] = useState('en-US');
+  const [selectedVoice, setSelectedVoice] = useState('');
+  const [rate, setRate] = useState(1);
+  const [speechStatus, setSpeechStatus] = useState('Stopped');
 
   // Available browser voices
-  const [availableVoices, setAvailableVoices] = useState([])
+  const [availableVoices, setAvailableVoices] = useState([]);
 
   // Backend response and status
-  const [response, setResponse] = useState(null)
-  const [loading, setLoading] = useState(false)
-  const [error, setError] = useState('')
+  const [response, setResponse] = useState(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
 
   // Word counter
   const wordCount = text.trim()
     ? text.trim().split(/\s+/).length
-    : 0
+    : 0;
+
+  // Filter voices based on selected language
+  const languageVoices = getVoicesForLanguage(
+    availableVoices,
+    language
+  );
 
   // Load available browser voices
   useEffect(() => {
-    const loadVoices = () => {
-      const voices = window.speechSynthesis.getVoices()
-      setAvailableVoices(voices)
+    if (!('speechSynthesis' in window)) {
+      setError('Speech synthesis is not supported in this browser.');
+      return;
     }
 
-    loadVoices()
+    const loadVoices = () => {
+      const voices = window.speechSynthesis.getVoices();
+      setAvailableVoices(voices);
+    };
+
+    loadVoices();
 
     window.speechSynthesis.addEventListener(
       'voiceschanged',
       loadVoices
-    )
+    );
 
     return () => {
       window.speechSynthesis.removeEventListener(
         'voiceschanged',
         loadVoices
-      )
-    }
-  }, [])
+      );
+    };
+  }, []);
 
-  // Automatically select the first voice for the chosen language
+  // Automatically select a voice for the chosen language
   useEffect(() => {
-    const languageVoices = availableVoices.filter(
-      (v) => v.lang === language
-    )
-
     if (languageVoices.length > 0) {
       const currentVoiceExists = languageVoices.some(
-        (v) => v.name === selectedVoice
-      )
+        (voice) => voice.name === selectedVoice
+      );
 
       if (!currentVoiceExists) {
-        setSelectedVoice(languageVoices[0].name)
+        setSelectedVoice(languageVoices[0].name);
       }
     } else {
-      setSelectedVoice('')
+      setSelectedVoice('');
     }
-  }, [language, availableVoices, selectedVoice])
+  }, [language, availableVoices, selectedVoice]);
 
   // Clear text
   const handleClear = () => {
-    setText('')
-    setResponse(null)
-    setError('')
-    window.speechSynthesis.cancel()
-  }
+    setText('');
+    setResponse(null);
+    setError('');
+
+    window.speechSynthesis.cancel();
+    setSpeechStatus('Stopped');
+  };
 
   // Generate speech using browser Speech Synthesis
   const speakText = () => {
     if (!text.trim()) {
-      setError('Please enter some text first!')
-      return
+      setError('Please enter some text first!');
+      return;
     }
 
     if (!('speechSynthesis' in window)) {
-      setError('Speech synthesis is not supported in this browser.')
-      return
+      setError('Speech synthesis is not supported in this browser.');
+      return;
     }
 
-    const message = new SpeechSynthesisUtterance(text)
+    const message = new SpeechSynthesisUtterance(text);
 
     const voice = availableVoices.find(
-      (v) => v.name === selectedVoice
-    )
+      (voice) => voice.name === selectedVoice
+    );
 
     if (voice) {
-      message.voice = voice
+      message.voice = voice;
     }
 
-    message.lang = language
-    message.rate = rate
-    message.pitch = 1
+    message.lang = language;
+    message.rate = rate;
+    message.pitch = 1;
+
+    message.onstart = () => {
+      setSpeechStatus('Playing');
+    };
+
+    message.onend = () => {
+      setSpeechStatus('Stopped');
+    };
+
+    message.onpause = () => {
+      setSpeechStatus('Paused');
+    };
+
+    message.onresume = () => {
+      setSpeechStatus('Playing');
+    };
 
     message.onerror = () => {
-      setError('Speech generation failed. Please try again.')
-    }
+      setSpeechStatus('Stopped');
+      setError('Speech generation failed. Please try again.');
+    };
 
-    window.speechSynthesis.cancel()
-    message.onstart = () => {
-  setSpeechStatus('Playing')
-}
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.speak(message);
 
-message.onend = () => {
-  setSpeechStatus('Stopped')
-}
+    setSpeechStatus('Playing');
+    setError('');
+  };
 
-message.onpause = () => {
-  setSpeechStatus('Paused')
-}
-
-message.onresume = () => {
-  setSpeechStatus('Playing')
-}
-    window.speechSynthesis.speak(message)
-    setSpeechStatus('Playing')
-  }
-
-  // Send request to Java backend and generate speech
+  // Send request to Java backend
   const handleGenerate = async () => {
     if (!text.trim()) {
-      setError('Please enter some text first!')
-      return
+      setError('Please enter some text first!');
+      return;
     }
 
-    setLoading(true)
-    setError('')
-    setResponse(null)
+    setLoading(true);
+    setError('');
+    setResponse(null);
 
     try {
-      const result = await fetch(
-           'https://text-to-speech-backend-0p4n.onrender.com/api/tts',
-        {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
-            text: text,
-            language: language,
-            voice: selectedVoice,
-          }),
-        }
-      )
+      const result = await fetch(`${API_BASE_URL}/api/tts`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          text: text,
+          language: language,
+          voice: selectedVoice,
+        }),
+      });
 
-     if (!result.ok) {
-  const errorData = await result.json()
+      const data = await result.json();
 
-  throw new Error(
-    errorData.message || 'Backend request failed!'
-  )
-}
+      if (!result.ok) {
+        throw new Error(
+          data.message || 'Backend request failed!'
+        );
+      }
 
-      const data = await result.json()
+      setResponse(data);
 
-      setResponse(data)
+      // Speak only after successful backend response
+      speakText();
 
-      speakText()
+    } catch (err) {
+      console.error('Backend connection error:', err);
 
-    }  catch (err) {
-  setError(err.message)
-}
-    finally {
-      setLoading(false)
+      setError(
+        err.message || 'Unable to connect to the backend. Please try again.'
+      );
+    } finally {
+      setLoading(false);
     }
-  }
-// Pause speech
-const pauseSpeech = () => {
-  window.speechSynthesis.pause()
-  setSpeechStatus('Paused')
-}
+  };
 
-// Resume speech
-const resumeSpeech = () => {
-  window.speechSynthesis.resume()
-  setSpeechStatus('Playing')
-}
+  // Pause speech
+  const pauseSpeech = () => {
+    window.speechSynthesis.pause();
+    setSpeechStatus('Paused');
+  };
 
-// Stop speech
-const stopSpeech = () => {
-  window.speechSynthesis.cancel()
-  setSpeechStatus('Stopped')
-}
+  // Resume speech
+  const resumeSpeech = () => {
+    window.speechSynthesis.resume();
+    setSpeechStatus('Playing');
+  };
+
+  // Stop speech
+  const stopSpeech = () => {
+    window.speechSynthesis.cancel();
+    setSpeechStatus('Stopped');
+  };
 
   return (
     <div className="app-container">
@@ -207,9 +231,9 @@ const stopSpeech = () => {
             placeholder="Type or paste your text here..."
             value={text}
             onChange={(e) => {
-              setText(e.target.value)
-              setResponse(null)
-              setError('')
+              setText(e.target.value);
+              setResponse(null);
+              setError('');
             }}
             maxLength={5000}
           />
@@ -241,8 +265,9 @@ const stopSpeech = () => {
               id="language"
               value={language}
               onChange={(e) => {
-                setLanguage(e.target.value)
-                setResponse(null)
+                setLanguage(e.target.value);
+                setResponse(null);
+                setError('');
               }}
             >
               <option value="en-US">English (US)</option>
@@ -261,19 +286,21 @@ const stopSpeech = () => {
               id="voice"
               value={selectedVoice}
               onChange={(e) => {
-                setSelectedVoice(e.target.value)
-                setResponse(null)
+                setSelectedVoice(e.target.value);
+                setResponse(null);
               }}
             >
-              <option value="">Select a voice</option>
+              <option value="">
+                {languageVoices.length > 0
+                  ? 'Select a voice'
+                  : 'No voices available for this language'}
+              </option>
 
-              {availableVoices
-                .filter((v) => v.lang === language)
-                .map((v) => (
-                  <option key={v.name} value={v.name}>
-                    {v.name}
-                  </option>
-                ))}
+              {languageVoices.map((voice) => (
+                <option key={`${voice.name}-${voice.lang}`} value={voice.name}>
+                  {voice.name} ({voice.lang})
+                </option>
+              ))}
             </select>
           </div>
 
@@ -310,9 +337,12 @@ const stopSpeech = () => {
         >
           {loading ? 'Generating...' : 'Generate Speech'}
         </button>
-              <div className="speech-status">
-  Speech Status: <strong>{speechStatus}</strong>
-</div>
+
+        {/* Speech Status */}
+        <div className="speech-status">
+          Speech Status: <strong>{speechStatus}</strong>
+        </div>
+
         {/* Speech Controls */}
         <div className="speech-controls">
 
@@ -371,7 +401,7 @@ const stopSpeech = () => {
       </footer>
 
     </div>
-  )
+  );
 }
 
-export default App
+export default App;
