@@ -1,3 +1,6 @@
 spring:
   application:
     name: text-to-speech
+
+server:
+  port: ${PORT:8080}
