@@ -405,26 +405,22 @@ function App() {
           Speech Status: <strong>{speechStatus}</strong>
         </div>
 
-        {/* Speech Controls */}
-        <div className="speech-controls">
+{/* Speech Controls */}
+<div className="speech-controls">
 
-          <button onClick={speakText}>
-            ▶ Play
-          </button>
+  <button onClick={pauseSpeech}>
+    ⏸ Pause
+  </button>
 
-          <button onClick={pauseSpeech}>
-            ⏸ Pause
-          </button>
+  <button onClick={resumeSpeech}>
+    ⏯ Resume
+  </button>
 
-          <button onClick={resumeSpeech}>
-            ⏯ Resume
-          </button>
+  <button onClick={stopSpeech}>
+    ⏹ Stop
+  </button>
 
-          <button onClick={stopSpeech}>
-            ⏹ Stop
-          </button>
-
-        </div>
+</div>
 
         {/* Error Message */}
         {error && (
