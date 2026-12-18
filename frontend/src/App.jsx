@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from 'react';
 import './App.css';
 
@@ -13,6 +14,27 @@ const getVoicesForLanguage = (voices, language) => {
   });
 };
 
+// Automatically detect Tamil, Hindi or English.
+const detectLanguage = (input) => {
+  const tamilCount = (input.match(/[\u0B80-\u0BFF]/g) || []).length;
+  const hindiCount = (input.match(/[\u0900-\u097F]/g) || []).length;
+  const englishCount = (input.match(/[a-zA-Z]/g) || []).length;
+
+  if (tamilCount > 0 && tamilCount >= hindiCount) {
+    return 'ta-IN';
+  }
+
+  if (hindiCount > 0) {
+    return 'hi-IN';
+  }
+
+  if (englishCount > 0) {
+    return 'en-US';
+  }
+
+  return null;
+};
+
 function App() {
   // Text and settings
   const [text, setText] = useState('');
@@ -20,6 +42,9 @@ function App() {
   const [selectedVoice, setSelectedVoice] = useState('');
   const [rate, setRate] = useState(1);
   const [speechStatus, setSpeechStatus] = useState('Stopped');
+
+  // Language detection status
+  const [detectedLanguage, setDetectedLanguage] = useState('');
 
   // Available browser voices
   const [availableVoices, setAvailableVoices] = useState([]);
@@ -67,6 +92,33 @@ function App() {
     };
   }, []);
 
+  // Automatically detect language while typing.
+  // Wait 500 milliseconds after typing stops.
+  useEffect(() => {
+    if (!text.trim()) {
+      setDetectedLanguage('');
+      return;
+    }
+
+    const timer = setTimeout(() => {
+      const detected = detectLanguage(text);
+
+      if (detected) {
+        setLanguage(detected);
+
+        const languageNames = {
+          'en-US': 'English',
+          'ta-IN': 'Tamil',
+          'hi-IN': 'Hindi',
+        };
+
+        setDetectedLanguage(languageNames[detected]);
+      }
+    }, 500);
+
+    return () => clearTimeout(timer);
+  }, [text]);
+
   // Automatically select a voice for the chosen language
   useEffect(() => {
     if (languageVoices.length > 0) {
@@ -87,6 +139,7 @@ function App() {
     setText('');
     setResponse(null);
     setError('');
+    setDetectedLanguage('');
 
     window.speechSynthesis.cancel();
     setSpeechStatus('Stopped');
@@ -243,6 +296,12 @@ function App() {
             <span>{text.length} / 5000 characters</span>
           </div>
 
+          {detectedLanguage && (
+            <p className="detected-language">
+              Detected Language: <strong>{detectedLanguage}</strong>
+            </p>
+          )}
+
           <button
             className="clear-button"
             onClick={handleClear}
@@ -297,7 +356,10 @@ function App() {
               </option>
 
               {languageVoices.map((voice) => (
-                <option key={`${voice.name}-${voice.lang}`} value={voice.name}>
+                <option
+                  key={`${voice.name}-${voice.lang}`}
+                  value={voice.name}
+                >
                   {voice.name} ({voice.lang})
                 </option>
               ))}
@@ -403,5 +465,4 @@ function App() {
     </div>
   );
 }
-
 export default App;
