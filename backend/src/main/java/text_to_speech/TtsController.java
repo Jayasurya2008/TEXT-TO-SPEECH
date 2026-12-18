@@ -5,8 +5,10 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/api")
-@CrossOrigin(origins = "http://localhost:5173")
-public class TtsController {
+@CrossOrigin(origins = {
+    "http://localhost:5173",
+    "https://text-to-speech-brown-seven.vercel.app"
+})public class TtsController {
 
 
 @PostMapping("/tts")
