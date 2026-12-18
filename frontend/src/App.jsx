@@ -4,7 +4,6 @@ import './App.css';
 
 const API_BASE_URL = 'https://text-to-speech-backend-0p4n.onrender.com';
 
-// Match language codes such as hi, hi-IN and hi_IN.
 const getVoicesForLanguage = (voices, language) => {
   const languageCode = language.toLowerCase().split('-')[0];
 
@@ -14,7 +13,6 @@ const getVoicesForLanguage = (voices, language) => {
   });
 };
 
-// Automatically detect Tamil, Hindi or English.
 const detectLanguage = (input) => {
   const tamilCount = (input.match(/[\u0B80-\u0BFF]/g) || []).length;
   const hindiCount = (input.match(/[\u0900-\u097F]/g) || []).length;
@@ -36,30 +34,23 @@ const detectLanguage = (input) => {
 };
 
 function App() {
-  // Text and settings
   const [text, setText] = useState('');
   const [language, setLanguage] = useState('en-US');
   const [selectedVoice, setSelectedVoice] = useState('');
   const [rate, setRate] = useState(1);
   const [speechStatus, setSpeechStatus] = useState('Stopped');
 
-  // Language detection status
   const [detectedLanguage, setDetectedLanguage] = useState('');
-
-  // Available browser voices
   const [availableVoices, setAvailableVoices] = useState([]);
 
-  // Backend response and status
   const [response, setResponse] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
-  // Word counter
   const wordCount = text.trim()
     ? text.trim().split(/\s+/).length
     : 0;
 
-  // Filter voices based on selected language
   const languageVoices = getVoicesForLanguage(
     availableVoices,
     language
@@ -73,8 +64,7 @@ function App() {
     }
 
     const loadVoices = () => {
-      const voices = window.speechSynthesis.getVoices();
-      setAvailableVoices(voices);
+      setAvailableVoices(window.speechSynthesis.getVoices());
     };
 
     loadVoices();
@@ -92,8 +82,7 @@ function App() {
     };
   }, []);
 
-  // Automatically detect language while typing.
-  // Wait 500 milliseconds after typing stops.
+  // Automatic language detection
   useEffect(() => {
     if (!text.trim()) {
       setDetectedLanguage('');
@@ -119,7 +108,7 @@ function App() {
     return () => clearTimeout(timer);
   }, [text]);
 
-  // Automatically select a voice for the chosen language
+  // Automatically select voice
   useEffect(() => {
     if (languageVoices.length > 0) {
       const currentVoiceExists = languageVoices.some(
@@ -145,7 +134,7 @@ function App() {
     setSpeechStatus('Stopped');
   };
 
-  // Generate speech using browser Speech Synthesis
+  // Generate speech
   const speakText = () => {
     if (!text.trim()) {
       setError('Please enter some text first!');
@@ -187,9 +176,10 @@ function App() {
       setSpeechStatus('Playing');
     };
 
-    message.onerror = () => {
+    message.onerror = (event) => {
+      console.error('Speech synthesis error:', event.error);
       setSpeechStatus('Stopped');
-      setError('Speech generation failed. Please try again.');
+      setError(`Speech generation failed: ${event.error}`);
     };
 
     window.speechSynthesis.cancel();
@@ -199,7 +189,7 @@ function App() {
     setError('');
   };
 
-  // Send request to Java backend
+  // Backend request
   const handleGenerate = async () => {
     if (!text.trim()) {
       setError('Please enter some text first!');
@@ -232,8 +222,6 @@ function App() {
       }
 
       setResponse(data);
-
-      // Speak only after successful backend response
       speakText();
 
     } catch (err) {
@@ -247,19 +235,19 @@ function App() {
     }
   };
 
-  // Pause speech
+  // Pause
   const pauseSpeech = () => {
     window.speechSynthesis.pause();
     setSpeechStatus('Paused');
   };
 
-  // Resume speech
+  // Resume
   const resumeSpeech = () => {
     window.speechSynthesis.resume();
     setSpeechStatus('Playing');
   };
 
-  // Stop speech
+  // Stop
   const stopSpeech = () => {
     window.speechSynthesis.cancel();
     setSpeechStatus('Stopped');
@@ -275,7 +263,6 @@ function App() {
 
       <main className="tts-container">
 
-        {/* Text Input */}
         <section className="input-section">
 
           <h2>Enter Your Text</h2>
@@ -312,7 +299,6 @@ function App() {
 
         </section>
 
-        {/* Language and Voice Settings */}
         <section className="settings-section">
 
           <div>
@@ -372,7 +358,6 @@ function App() {
           Available voices: {availableVoices.length}
         </p>
 
-        {/* Speaking Speed */}
         <div className="speed-section">
 
           <label htmlFor="speed">
@@ -391,7 +376,6 @@ function App() {
 
         </div>
 
-        {/* Generate Speech */}
         <button
           className="generate-button"
           disabled={!text.trim() || loading}
@@ -400,36 +384,32 @@ function App() {
           {loading ? 'Generating...' : 'Generate Speech'}
         </button>
 
-        {/* Speech Status */}
         <div className="speech-status">
           Speech Status: <strong>{speechStatus}</strong>
         </div>
 
-{/* Speech Controls */}
-<div className="speech-controls">
+        <div className="speech-controls">
 
-  <button onClick={pauseSpeech}>
-    ⏸ Pause
-  </button>
+          <button onClick={pauseSpeech}>
+            ⏸ Pause
+          </button>
 
-  <button onClick={resumeSpeech}>
-    ⏯ Resume
-  </button>
+          <button onClick={resumeSpeech}>
+            ⏯ Resume
+          </button>
 
-  <button onClick={stopSpeech}>
-    ⏹ Stop
-  </button>
+          <button onClick={stopSpeech}>
+            ⏹ Stop
+          </button>
 
-</div>
+        </div>
 
-        {/* Error Message */}
         {error && (
           <p className="error-message">
             {error}
           </p>
         )}
 
-        {/* Backend Response */}
         {response && (
           <div className="response-box">
 
@@ -461,4 +441,5 @@ function App() {
     </div>
   );
 }
+
 export default App;
